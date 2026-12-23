@@ -8,7 +8,7 @@
 
 | 环境 | 说明 |
 | --- | --- |
-| 镜像版本 | `0.49.0-py312-cuda13.2-r2` |
+| 镜像版本 | `0.49.0-py312-cuda13.2-r3` |
 | 运行平台 | Ubuntu 24.04 · x86-64 · GPU |
 | CUDA 工具链 | 完整 CUDA Toolkit 13.2.1（含 `/usr/local/cuda/bin/nvcc`） · NVIDIA R595+ |
 | 编辑器 | ComfyUI 0.49.0（`/opt/ComfyUI`） · Python 3.12 |

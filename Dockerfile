@@ -1,4 +1,4 @@
-FROM ghcr.io/lumina55-ai/noctnode-pytorch:2.15.0-py312-cuda13.2-ubuntu24.04-r3
+FROM ghcr.io/lumina55-ai/noctnode-pytorch:2.15.0-py312-cuda13.2-ubuntu24.04-r4
 
 # ComfyUI v0.49.0
 RUN curl -fsSL https://codeload.github.com/Comfy-Org/ComfyUI/tar.gz/81ede5430d11d1b4020e8bf0d84fbf990896696e -o /tmp/comfyui.tar.gz \

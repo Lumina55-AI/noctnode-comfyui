@@ -8,7 +8,7 @@
 
 | Environment | Details |
 | --- | --- |
-| Version | `0.49.0-py312-cuda13.2-r2` |
+| Version | `0.49.0-py312-cuda13.2-r3` |
 | Platform | Ubuntu 24.04 · x86-64 · GPU |
 | CUDA Toolkit | Full CUDA Toolkit 13.2.1 (`nvcc` in `/usr/local/cuda/bin`) · NVIDIA R595+ |
 | Editor | ComfyUI 0.49.0 (`/opt/ComfyUI`) · Python 3.12 |
