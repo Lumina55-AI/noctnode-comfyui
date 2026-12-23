@@ -4,47 +4,51 @@
 
 <h1 align="center">NoctNode ComfyUI</h1>
 
-<p align="center">Compose image workflows on a canvas. Check the editor before downloading any models, then add your own checkpoints.</p>
+<p align="center">Build node-based image workflows on an NVIDIA GPU. Verify the editor offline first, then add your own checkpoints.</p>
 
 | Environment | Details |
 | --- | --- |
-| Version | `0.49.0-py312-cuda13.2-r1` |
+| Version | `0.49.0-py312-cuda13.2-r2` |
 | Platform | Ubuntu 24.04 · x86-64 · GPU |
-| GPU runtime | CUDA 13.2 · NVIDIA R595+ |
-| Editor | ComfyUI 0.49.0 · Python 3.12 |
+| CUDA Toolkit | Full CUDA Toolkit 13.2.1 (`nvcc` in `/usr/local/cuda/bin`) · NVIDIA R595+ |
+| Editor | ComfyUI 0.49.0 (`/opt/ComfyUI`) · Python 3.12 |
 | Runtime | PyTorch 2.15.0 · torchvision 0.29.2 |
 
-Choose a **GPU** plan. Under **Preinstalled environment**, select **ComfyUI** and check the version above. Open the web terminal or connect over SSH when the instance is running.
+Includes the **full CUDA Toolkit and `nvcc`**, GCC/G++, and standard shell tools. Model checkpoints and third-party custom nodes are not bundled; size your VRAM and data disk accordingly.
+
+Choose a **GPU** plan. Under **Preinstalled environment**, select **ComfyUI** and check the version shown above. Once the instance is running, open the web terminal or connect over SSH.
 
 ## Check the GPU and start the editor
 
-The image includes the editor and standard nodes. Checkpoints and third-party nodes are separate. Choose VRAM and disk space for the workflow you intend to run.
+Pass `--base-directory /home/work/ComfyUI` explicitly so models, custom nodes, and outputs stay on the data disk.
 
 ```bash
 cd /home/work
-mkdir -p ComfyUI/models/checkpoints ComfyUI/custom_nodes
+mkdir -p /home/work/ComfyUI/models/checkpoints /home/work/ComfyUI/custom_nodes
 python -c 'import torch; print(torch.cuda.get_device_name(0), torch.ones(1, device="cuda").item())'
 python /opt/ComfyUI/main.py --listen 127.0.0.1 --port 8188 --base-directory /home/work/ComfyUI
 ```
 
-The GPU check should print your device name and `1.0`. Wait for the editor to report its listening address.
+Expect the GPU name and `1.0`, followed by the local listening address.
 
-## Open the app on your computer
+## Open ComfyUI on your computer
 
-Keep the service running. In a separate **local** terminal, copy the SSH command from the instance details and insert `-N -L 127.0.0.1:8188:127.0.0.1:8188` immediately after `ssh`. Keep the original login, host and SSH port. Leave that terminal open and visit `127.0.0.1:8188` in your browser.
+Keep the editor running. Open a new terminal on **your own computer**, copy the instance's SSH command, insert `-N -L 127.0.0.1:8188:127.0.0.1:8188` after `ssh`, and keep the user, host, and port unchanged. Leave that terminal open and visit `127.0.0.1:8188`.
 
-## Save an image without a model
+## Save a test image without downloading weights
 
-1. Open a blank workflow. Double-click the canvas and add **Empty Image** and **Save Image**.
-2. Connect the first node’s **IMAGE** output to **images** on the second. Set the color to any value and click **Run**.
-3. Look in `/home/work/ComfyUI/output` for a PNG. This tests the node connections and output path.
+1. Create a blank workflow, double-click the canvas, and add **Empty Image** and **Save Image**.
+2. Connect **IMAGE** to **images**, pick a color, and click **Run**.
+3. Check `/home/work/ComfyUI/output` for the generated PNG.
 
-For text-to-image generation, put a compatible checkpoint in `/home/work/ComfyUI/models/checkpoints`. Refresh the model list, open a workflow for that model and select the file in **Load Checkpoint**. Save your workflow before closing the tab.
+To run text-to-image workflows, place matching checkpoints in `/home/work/ComfyUI/models/checkpoints`, refresh the browser, and select the checkpoint in **Load Checkpoint**.
 
 ## Troubleshooting
 
-**No checkpoints listed?** Verify the file is in the data disk path above. A workflow that loads separate diffusion, text encoder and VAE files needs each file in its own model folder.
+**Models not listed?** Confirm `--base-directory /home/work/ComfyUI` was passed and separate diffusion, text encoder, and VAE files are in the folders expected by your nodes.
 
-**Out of memory?** Start with one image at a lower resolution. If needed, restart with `--lowvram` appended to the launch command.
+**Installing custom node Python packages?** System Python keeps `externally-managed-environment` protection. Create a virtual environment that reuses preinstalled packages (`python -m venv --system-site-packages /home/work/ComfyUI/.venv && source /home/work/ComfyUI/.venv/bin/activate`), install node dependencies with `python -m pip install`, and launch `/opt/ComfyUI/main.py` using that environment's `python`.
 
-> Keep your files in `/home/work` and back them up outside the instance before destroying it. Closing a terminal does not stop billing for a running instance.
+**Out of GPU memory?** Lower output resolution and batch size, or append `--lowvram` to the launch command.
+
+> Save your work in `/home/work` and back it up outside the instance before destroying it. Closing the terminal leaves the instance running and billable.
